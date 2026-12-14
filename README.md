@@ -18,7 +18,8 @@ A student-developed environmental awareness website focused on sustainable livin
 
 - PHP
 - MySQL
-- HTML5 and CSS3
+- HTML5 
+- CSS3
 - JavaScript
 - XAMPP for local development
 
@@ -47,8 +48,5 @@ A student-developed environmental awareness website focused on sustainable livin
 
 ## Team contributions
 
-This is a group project. Add the agreed team member names and describe each person's contribution here before publishing.
+This is a group project.
 
-## License
-
-No open-source license is included yet. Unless the team chooses and adds a license, reuse and redistribution permissions are not automatically granted.
