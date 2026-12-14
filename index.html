@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome | Saudi Green Life</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logos">
+            <a href="https://imamu.edu.sa/">
+                <img class="university-logo" src="images/imam-university.png"
+                    alt="Imam Mohammad Ibn Saud Islamic University">
+            </a>
+            <a href="https://www.greeninitiatives.gov.sa/">
+                <img class="initiative-logo" src="images/saudi-green-initiative.png"
+                    alt="Saudi Green Initiative">
+            </a>
+            <a href="https://ncvc.gov.sa/en/Pages/default.aspx">
+                <img class="environment-logo" src="images/ncvc.png"
+                    alt="National Center for Vegetation Development and Combating Desertification">
+            </a>
+        </div>
+        <div class="banner">
+            <h1>Saudi Green Life</h1>
+        </div>
+    </header>
+    <nav> 
+    <a href="index.html">Home</a>
+    <a href="sustainable.html">Sustainable Life</a>
+    <a href="recommendation.php">Recommendations</a>
+     <a class="account-link" href="signup.php">Sign up</a>
+    <a class="account-link" href="signin.php">Sign in</a>
+        <a href="about-us.html">About Us</a>
+</nav>
+    <main>
+        <h2>Welcome to Saudi Green Life</h2>
+        <p>Saudi Green Life is a student environmental awareness website about
+            sustainability in Saudi Arabia. It encourages students and the public
+            to make everyday choices that help protect our environment.</p>
+        <p>Natural resources support our communities and wildlife. Conserving
+            water, saving energy and reducing waste help us care for these
+            resources and preserve them for future generations.</p>
+        <p>Our awareness message supports the environmental goals of <a href="https://www.vision2030.gov.sa/en">Saudi Vision 2030</a>
+            and the <a href="https://www.greeninitiatives.gov.sa/">Saudi Green Initiative</a>. Explore sustainable
+            habits and discover the importance of protecting Saudi Arabia's
+            marine, desert, mountain and urban environments.</p>
+    </main>
+    <footer>
+        <p><strong>Contact and useful links</strong></p>
+        <p>University contact:
+            <a href="mailto:info@imamu.edu.sa">info@imamu.edu.sa</a>
+        </p>
+        <p>
+            <a href="https://x.com/IMSIU_edu_sa">University on X</a> |
+            <a href="https://www.instagram.com/imamu_edu_sa/">University on Instagram</a> |
+            <a href="https://www.instagram.com/ncvcksa/">NCVC on Instagram</a>
+        </p>
+        <p>&copy; 2026 Saudi Green Life. Student awareness project.</p>
+        <p class="photo-credit">Background photo:
+            <a href="https://unsplash.com/photos/K-NlaXICAbc">Jeremiah Del Mar / Unsplash</a>
+        </p>
+    </footer>
+
+    <script>
+(function () {
+    if (
+        !window.chatbase ||
+        window.chatbase("getState") !== "initialized"
+    ) {
+        window.chatbase = (...args) => {
+            if (!window.chatbase.q) {
+                window.chatbase.q = [];
+            }
+            window.chatbase.q.push(args);
+        };
+
+        window.chatbase = new Proxy(window.chatbase, {
+            get(target, prop) {
+                if (prop === "q") {
+                    return target.q;
+                }
+                return (...args) => target(prop, ...args);
+            }
+        });
+    }
+
+    const onLoad = function () {
+        const script = document.createElement("script");
+        script.src = "https://www.chatbase.co/embed.min.js";
+        script.id = "YwV3MrrWEGpzefWp0VpBo";
+        script.domain = "www.chatbase.co";
+        document.body.appendChild(script);
+    };
+
+    if (document.readyState === "complete") {
+        onLoad();
+    } else {
+        window.addEventListener("load", onLoad);
+    }
+})();
+</script>
+</body>
+</html>

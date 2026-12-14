@@ -1,0 +1,21 @@
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Local database dumps / user data
+*.sqlite
+*.sqlite3
+user-data/
+backups/

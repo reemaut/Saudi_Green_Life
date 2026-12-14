@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us | Saudi Green Life</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header>
+    <div class="logos">
+        <a href="https://imamu.edu.sa/"><img class="university-logo" src="images/imam-university.png" alt="Imam Mohammad Ibn Saud Islamic University"></a>
+        <a href="https://www.greeninitiatives.gov.sa/"><img class="initiative-logo" src="images/saudi-green-initiative.png" alt="Saudi Green Initiative"></a>
+        <a href="https://ncvc.gov.sa/en/Pages/default.aspx"><img class="environment-logo" src="images/ncvc.png" alt="National Center for Vegetation Development and Combating Desertification"></a>
+    </div>
+    <div class="banner"><h1>Saudi Green Life</h1></div>
+</header>
+<nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="sustainable.html">Sustainable Life</a>
+    <a href="recommendation.php">Recommendations</a>
+    <a href="about-us.html" aria-current="page">About Us</a>
+    <a class="account-link" href="signup.php">Sign up</a>
+    <a class="account-link" href="signin.php">Sign in</a>
+</nav>
+<main class="about-main">
+    <section class="about-intro">
+        <p class="eyebrow">MEET THE TEAM</p>
+        <h2>About Us</h2>
+        <p>We are the team behind Saudi Green Life, a student project that promotes environmental awareness and sustainable habits in Saudi Arabia. Our website highlights practical actions that support the environmental goals of Saudi Vision 2030.</p>
+    </section>
+    <section class="team-section" aria-labelledby="team-heading">
+        <h2 id="team-heading">Our Developers</h2>
+        <p>Explore the team members’ short CVs using the slideshow.</p>
+        <div class="cv-slideshow" aria-label="Developer CV slideshow">
+            <article class="cv-slide">
+                <div class="cv-avatar" aria-hidden="true">01</div>
+                <p class="cv-role">TEAM MEMBER 1</p>
+                <h3>Shahad Mohsen Almansori</h3>
+                <p><strong>Degree:</strong>B.Sc. in Information Systems (In Progress)</p>
+                <p><strong>Interests:</strong> Cybersecurity, Artificial Intelligence (AI),Web Development , and Data Analytics .</p>
+                <p><strong>Contribution:</strong>Designed the About Us page, developed the CV slideshow,and integrated the website pages while maintaining a consistent design across the website.</p>
+            </article>
+            <article class="cv-slide">
+                <div class="cv-avatar" aria-hidden="true">02</div>
+                <p class="cv-role">TEAM MEMBER 2</p>
+                <h3>Sara Mohammed Alhamdan</h3>
+                <p><strong>Degree:</strong>B.Sc. in Information Systems (In Progress)</p>
+                <p><strong>Interests:</strong>Artificial Intelligence, AI Agent Development, Product Development, and UI/UX Design .</p>
+                <p><strong>Contribution:</strong>Developed the registration and login functionalities, including MySQL database integration, input validation, user authentication, error handling, and redirection to the Survey page. Also implemented the User Statistics feature of the Smart Personalized Dashboard as part of the bonus task.</p>
+            </article>
+            <article class="cv-slide">
+                <div class="cv-avatar" aria-hidden="true">03</div>
+                <p class="cv-role">TEAM MEMBER 3</p>
+                <h3>Layan Abdullah Alayyar</h3>
+                <p><strong>Degree:</strong> B.Sc. in Information Systems (In Progress)</p>
+                <p><strong>Interests:</strong>Cybersecurity, Information Security, UI/UX Design, User Personas, and User-Centered Design . </p>
+                <p><strong>Contribution:</strong>Designed and developed the Survey page, integrated the website with the MySQL database, and created the database tables to organize and store survey data. Also contributed to user experience improvements through user-centered design and interface development. Implemented the bonus task feature to retrieve and display each user’s most recent survey submission, allowing users to access their previously submitted survey.</p>
+            </article>
+            <article class="cv-slide">
+                <div class="cv-avatar" aria-hidden="true">04</div>
+                <p class="cv-role">TEAM MEMBER 4</p>
+                <h3>Reema Albakri</h3>
+                <p><strong>Degree:</strong> B.Sc. in Information Systems (In Progress)</p>
+                <p><strong>Interests:</strong> Artificial Intelligence (AI), Programming, Application Development .</p>
+                <p><strong>Contribution:</strong> Worked on the Feedback and Rating system, adding the AI chatbot, and created a personalized recommendation feature based on users’ interests.</p>
+            </article>
+            <div class="cv-controls">
+                <button type="button" class="cv-button" id="previousSlide" aria-label="Previous CV">&#10094; Previous</button>
+                <span id="slideCounter" class="slide-counter" aria-live="polite">1 / 4</span>
+                <button type="button" class="cv-button" id="nextSlide" aria-label="Next CV">Next &#10095;</button>
+            </div>
+            <div class="cv-dots" id="slideDots" aria-label="Choose team member">
+                <button type="button" class="cv-dot active" aria-label="Show member 1"></button>
+                <button type="button" class="cv-dot" aria-label="Show member 2"></button>
+                <button type="button" class="cv-dot" aria-label="Show member 3"></button>
+                <button type="button" class="cv-dot" aria-label="Show member 4"></button>
+            </div>
+        </div>
+    </section>
+    <section class="about-mission">
+        <h2>Our Mission</h2>
+        <p>Our mission is to make sustainability easier to understand through clear information, practical recommendations, and awareness of Saudi Arabia’s natural environments.</p>
+    </section>
+</main>
+<footer>
+    <p><strong>Contact and useful links</strong></p>
+    <p>University contact: <a href="mailto:info@imamu.edu.sa">info@imamu.edu.sa</a></p>
+    <p><a href="https://x.com/IMSIU_edu_sa">University on X</a> | <a href="https://www.instagram.com/imamu_edu_sa/">University on Instagram</a> | <a href="https://www.instagram.com/ncvcksa/">NCVC on Instagram</a></p>
+    <p>&copy; 2026 Saudi Green Life. Student awareness project.</p>
+</footer>
+<script>
+(function () {
+    const slides = Array.from(document.querySelectorAll('.cv-slide'));
+    const dots = Array.from(document.querySelectorAll('.cv-dot'));
+    const counter = document.getElementById('slideCounter');
+    let current = 0;
+    function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.hidden = i !== current);
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === current);
+            dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+        });
+        counter.textContent = (current + 1) + ' / ' + slides.length;
+    }
+    document.getElementById('previousSlide').addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('nextSlide').addEventListener('click', () => showSlide(current + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+    showSlide(0);
+})();
+</script>
+</body>
+</html>

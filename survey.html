@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Environmental Awareness Survey | Saudi Green Life</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logos">
+            <a href="https://imamu.edu.sa/">
+                <img class="university-logo" src="images/imam-university.png"
+                    alt="Imam Mohammad Ibn Saud Islamic University">
+            </a>
+            <a href="https://www.greeninitiatives.gov.sa/">
+                <img class="initiative-logo" src="images/saudi-green-initiative.png"
+                    alt="Saudi Green Initiative">
+            </a>
+            <a href="https://ncvc.gov.sa/en/Pages/default.aspx">
+                <img class="environment-logo" src="images/ncvc.png"
+                    alt="National Center for Vegetation Development and Combating Desertification">
+            </a>
+        </div>
+        <div class="banner">
+            <h1>Saudi Green Life</h1>
+        </div>
+    </header>
+    <nav>
+    <a href="index.html">Home</a>
+    <a href="sustainable.html">Sustainable Life</a>
+    <a href="feedback.php">Feedback &amp; Rating</a>
+    <a href="dashboard.php">Dashboard</a>
+    <a href="recommendation.php">Recommendations</a>
+    <a class="account-link" href="logout.php">Sign out</a>
+        <a href="about-us.html">About Us</a>
+</nav>
+    <main>
+        <h2>Environmental Awareness Survey</h2>
+        
+        <p>
+Help us understand your environmental awareness and habits please .
+</p>
+
+<form id="surveyForm" action="survey.php" method="POST" novalidate>
+
+<p> <b> Which environmental topics are you interested in? :) </b></p>
+
+<label>
+<input type="checkbox" name="topic[]" value="water">
+Water Conservation
+</label>
+
+<label>
+<input type="checkbox" name="topic[]" value="energy">
+Energy Saving
+</label>
+
+<label>
+<input type="checkbox" name="topic[]" value="recycling">
+Recycling
+</label>
+
+<label>
+<input type="checkbox" name="topic[]" value="wildlife">
+Wildlife Protection
+</label>
+
+<label>
+<input type="checkbox" name="topic[]" value="renewable-energy">
+Renewable Energy
+</label>
+
+<p><b> Which sustainable practices do you usually follow? </b></p>
+
+<label>
+<input type="checkbox" name="practice[]" value="save-water">
+Saving water
+</label>
+
+<label>
+<input type="checkbox" name="practice[]" value="save-energy">
+Saving electricity
+</label>
+
+<label>
+<input type="checkbox" name="practice[]" value="recycling">
+Recycling
+</label>
+
+<label>
+<input type="checkbox" name="practice[]" value="reusable-items">
+Using reusable items
+</label>
+
+<label>
+<input type="checkbox" name="practice[]" value="planting">
+Planting trees or plants
+</label>
+
+<label for="feedback">Written Feedback:</label>
+<textarea id="feedback"
+name="feedback"
+rows="6"
+placeholder="Write your environmental feedback here..."
+required></textarea>
+
+<p id="feedbackStatus"></p>
+<p id="surveyMessage" aria-live="polite"></p>
+<input type="submit" id="surveyButton" value="Submit Survey">
+<input type="reset" id="clear" value="Clear">
+
+</form>
+</main>
+
+
+    <footer>
+        <p><strong>Contact and useful links</strong></p>
+        <p>University contact:
+            <a href="mailto:info@imamu.edu.sa">info@imamu.edu.sa</a>
+        </p>
+        <p>
+            <a href="https://x.com/IMSIU_edu_sa">University on X</a> |
+            <a href="https://www.instagram.com/imamu_edu_sa/">University on Instagram</a> |
+            <a href="https://www.instagram.com/ncvcksa/">NCVC on Instagram</a>
+        </p>
+        <p>&copy; 2026 Saudi Green Life. Student awareness project.</p>
+        <p class="photo-credit">Background photo:
+            <a href="https://unsplash.com/photos/K-NlaXICAbc">Jeremiah Del Mar / Unsplash</a>
+        </p>
+    </footer>
+<script>
+    var form = document.getElementById("surveyForm");
+    var feedback = document.getElementById("feedback");
+    var message = document.getElementById("surveyMessage");
+    var feedbackStatus = document.getElementById("feedbackStatus");
+    form.addEventListener("change", function() {
+        validateSurvey();
+    });
+
+    feedback.addEventListener("input", function() {
+        feedbackStatus.textContent = "Characters: " + feedback.value.length;
+        message.textContent = "";
+    });
+
+    document.getElementById("clear").addEventListener("click", function() {
+        message.textContent = "";
+        feedbackStatus.textContent = "";
+    });
+
+    function validateSurvey() {
+    var topics = document.querySelectorAll('input[name="topic[]"]:checked');        
+    var practices = document.querySelectorAll('input[name="practice[]"]:checked');        
+    message.style.color = "red";
+
+        if (topics.length == 0 && practices.length == 0) {
+            message.textContent = "Please select at least one environmental topic or sustainable practice.";
+        } else if (feedback.value.trim() == "") {
+            message.textContent = "Please write your feedback.";
+        } else {
+            message.textContent = "";
+            return true;
+        }
+        return false;
+    }
+
+    
+    form.addEventListener("submit", function(event) {
+    if (!validateSurvey()) {
+        event.preventDefault();
+    }
+});
+
+</script>
+</body>
+</html>
